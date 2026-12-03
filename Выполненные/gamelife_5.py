@@ -5,6 +5,7 @@ Y = 16
 TAKT = 25
 
 pole = [[0]*Y for i in range(X)]
+#pole = [[0]*Y ] * X 
 
 figura = [ #По сути это глайдер (других фигур не помню)
     (1,2),
@@ -18,21 +19,22 @@ for x,y in figura:
 
 def spawn_sosed(setka,x,y):
     count = 0
-    for dx in (-1,0,1):
-        for dy in (-1,0,1):
+    for dx in (-1,1):
+        for dy in (-1,1):
             if dx == 0 and dy == 0:
                 continue
             sosx = x + dx
             sosy = y + dy
             if 0 <= sosx < X and 0 <= sosy < Y:
                 count += setka[sosx][sosy]
+                
     return count
 
 def generation(setka):
     new_setka = [[0]*Y for i in range(X)]
     for x in range(X):
-            for y in range(Y):
-                 live = setka[x][y] == 1
+        for y in range(Y):
+                 live = setka[x][y] 
                  sosed = spawn_sosed(setka,x,y)
 
                  if not live and sosed == 3:
